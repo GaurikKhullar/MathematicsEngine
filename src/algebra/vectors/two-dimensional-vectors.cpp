@@ -1,4 +1,6 @@
 #include <mathengine/algebra/vectors/two-dimensional-vectors.hpp>
+#include <cmath>
+#include <cassert>
 
 float get_direction_radians(vec2d v)
 {
@@ -12,6 +14,7 @@ float get_direction_radians(vec2d v)
         }
     }
 
+    assert((v.x != 0.0f || v.y != 0.0f) && "direction of zero vector is undefined");
     return angle;
 }
 
@@ -27,7 +30,12 @@ float convert_degrees_to_radians(float degrees)
 
 float get_direction_degrees(vec2d v)
 {
-    return convert_radians_to_degrees(get_direction_radians(v));
+    float degrees = convert_radians_to_degrees(get_direction_radians(v));
+    if (degrees >= 360.0f)
+    {
+        degrees = 0.0f;
+    }
+    return degrees;
 }
 
 float get_magnitude(vec2d v)

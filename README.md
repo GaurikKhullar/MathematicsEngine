@@ -28,9 +28,9 @@ I'm a Bachelor of Science (Computer Science) student at Mount Royal University. 
 
 Written in C++. Each module has its own page in [`docs/`](docs/).
 
-| Module | Description | Docs |
-|--------|-------------|------|
-| 2D vectors | Sum, difference, dot and cross product, magnitude, direction, normalization, angle conversion | [vector2.md](docs/two-dimensional-vectors.md) |
+| Module | Description | Status | Version | Docs |
+|--------|-------------|--------|---------|------|
+| 2D vectors | Vector math in two dimensions | Available | 0.1.0 | [View](docs/two-dimensional-vectors.md) |
 
 ## License
 
