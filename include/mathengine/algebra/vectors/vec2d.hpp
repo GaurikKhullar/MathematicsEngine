@@ -6,17 +6,17 @@
 namespace
 {
     /* constants: k */
-    constexpr float kPi = std::numbers::pi_v<float>; /* Pi, represented as a float for use in vector angle calculations. */
-    constexpr float kTwoPi = 2.0f * kPi;             /* One full revolution in radians: 2 * pi. */
-    constexpr float kRadToDeg = 180.0f / kPi;        /* Multiplier used to convert an angle from radians to degrees. */
-    constexpr float kDegToRad = kPi / 180.0f;        /* Multiplier used to convert an angle from degrees to radians. */
+    constexpr double kPi = std::numbers::pi_v<double>; /* Pi, represented as a double for use in vector angle calculations. */
+    constexpr double kTwoPi = 2.0 * kPi;             /* One full revolution in radians: 2 * pi. */
+    constexpr double kRadToDeg = 180.0 / kPi;        /* Multiplier used to convert an angle from radians to degrees. */
+    constexpr double kDegToRad = kPi / 180.0;        /* Multiplier used to convert an angle from degrees to radians. */
 }
 
 /* A structure to represent a 2-Dimensional Vector in Cartesian Coordinate format, in its 'x' and 'y' components as v<x,y>. */
 struct vec2d
 {
-    float x = 0.0f; /* the x(horizontal) component. */
-    float y = 0.0f; /* the y(vertical) component. */
+    double x = 0.0; /* the x(horizontal) component. */
+    double y = 0.0; /* the y(vertical) component. */
 };
 
 /* DIRECTIONS, ANGLES, AND MAGNITUDE */
@@ -30,7 +30,7 @@ struct vec2d
  * @return the angle of @p v in radians, in the range [0, 2π).
  *         returns 0 if @p v is the zero vector (asserts in debug builds).
  */
-float get_direction_radians(vec2d v);
+double get_direction_radians(vec2d v);
 
 /**
  * @brief converts an angle from radians to degrees.
@@ -40,7 +40,7 @@ float get_direction_radians(vec2d v);
  * @param radians the angle in radians.
  * @return the equivalent angle in degrees.
  */
-float convert_radians_to_degrees(float radians);
+double convert_radians_to_degrees(double radians);
 
 /**
  * @brief converts an angle from degrees to radians.
@@ -50,7 +50,7 @@ float convert_radians_to_degrees(float radians);
  * @param degrees the angle in degrees.
  * @return the equivalent angle in radians.
  */
-float convert_degrees_to_radians(float degrees);
+double convert_degrees_to_radians(double degrees);
 
 /**
  * @brief computes the direction of a 2D vector relative to the positive x-axis.
@@ -61,7 +61,7 @@ float convert_degrees_to_radians(float degrees);
  * @return the angle of @p v in degrees, in the range [0, 360).
  *         returns 0 if @p v is the zero vector (asserts in debug builds).
  */
-float get_direction_degrees(vec2d v);
+double get_direction_degrees(vec2d v);
 
 /**
  * @brief computes the magnitude (Euclidean length) of a 2D vector.
@@ -69,9 +69,29 @@ float get_direction_degrees(vec2d v);
  * @param v a 2-dimensional vector.
  * @return the magnitude of @p v, always non-negative. returns 0 for the zero vector.
  */
-float get_magnitude(vec2d v);
+double get_magnitude(vec2d v);
+
+/**
+ * @brief computes the squared magnitude (Euclidean length) of a 2D vector.
+ *
+ * @param v a 2-dimensional vector.
+ * @return the squared magnitude of @p v, always non-negative. returns 0 for the zero vector.
+ */
+double get_magnitude_squared(vec2d v);
 
 /* VECTOR OPERATIONS */
+
+/**
+ * @brief multiplies a vector by a scalar component-wise: <v.x * s, v.y * s>.
+ *
+ * the magnitude is scaled by |s|. the direction is preserved when s is positive
+ * and reversed when s is negative.
+ *
+ * @param v the vector to scale.
+ * @param s the scalar multiplier.
+ * @return the scaled vector. returns a zero vector if @p s is 0 or @p v is the zero vector.
+ */
+vec2d mul_vec_scal(vec2d v, double s);
 
 /**
  * @brief adds two vectors component-wise: <a.x + b.x, a.y + b.y>.
@@ -101,7 +121,7 @@ vec2d vec2d_diff(vec2d a, vec2d b);
  * @param b the second vector.
  * @return the dot product of @p a and @p b.
  */
-float vec2d_dot_product(vec2d a, vec2d b);
+double vec2d_dot_product(vec2d a, vec2d b);
 
 /**
  * @brief computes the 2D cross-product scalar: a.x * b.y - a.y * b.x.
@@ -114,7 +134,7 @@ float vec2d_dot_product(vec2d a, vec2d b);
  * @param b the second vector.
  * @return the scalar cross product of @p a and @p b.
  */
-float vec2d_cross_product(vec2d a, vec2d b);
+double vec2d_cross_product(vec2d a, vec2d b);
 
 /**
  * @brief scales a vector to unit length while preserving its direction.
