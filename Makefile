@@ -4,7 +4,7 @@ BUILD    := build
 LIB      := $(BUILD)/libmathengine.a
 
 LIB_SRCS  := $(shell find src -name '*.cpp')
-TEST_SRCS := $(shell find tests -name 'test-*.cpp')
+TEST_SRCS := $(shell find tests -name '*_tests.cpp')
 
 LIB_OBJS  := $(LIB_SRCS:%.cpp=$(BUILD)/%.o)
 TEST_OBJS := $(TEST_SRCS:%.cpp=$(BUILD)/%.o)

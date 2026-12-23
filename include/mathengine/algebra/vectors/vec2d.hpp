@@ -1,5 +1,5 @@
-#ifndef TWO_DIMENSIONAL_VECTORS_HPP
-#define TWO_DIMENSIONAL_VECTORS_HPP
+#ifndef VEC2D_HPP
+#define VEC2D_HPP
 
 #include <numbers>
 

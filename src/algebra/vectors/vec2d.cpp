@@ -1,4 +1,4 @@
-#include <MathematicsEngine/include/mathengine/algebra/vectors/vec2d.hpp>
+#include <mathengine/algebra/vectors/vec2d.hpp>
 #include <cmath>
 #include <cassert>
 
