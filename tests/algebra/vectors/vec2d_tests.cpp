@@ -144,6 +144,7 @@ static void test_magnitude()
     CHECK_DOUBLE(get_magnitude({1.0, 1.0}), std::sqrt(2.0));
     CHECK_DOUBLE(get_magnitude({0.001, 0.0}), 0.001);
     CHECK_DOUBLE(get_magnitude({5.0, 12.0}), 13.0);
+    CHECK_DOUBLE(get_magnitude_squared({3.0, 4.0}), 25.0);
 }
 
 static void test_direction_radians()

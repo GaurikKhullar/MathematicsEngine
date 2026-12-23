@@ -45,7 +45,7 @@ double get_magnitude(vec2d v)
 
 double get_magnitude_squared(vec2d v)
 {
-    return (v.x * v.x * v.y * v.y);
+    return (v.x * v.x + v.y * v.y);
 }
 
 vec2d mul_vec_scal(vec2d v, double s) {
