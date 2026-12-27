@@ -1,7 +1,7 @@
 # Build output
 build/
 tests/
-
+whiteboard/
 # macOS
 .DS_Store
 

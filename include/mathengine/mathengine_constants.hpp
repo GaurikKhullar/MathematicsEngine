@@ -10,6 +10,7 @@ namespace mathengine
         inline constexpr double kTwoPi = 2.0 * kPi;           /* One full revolution in radians: 2 * pi. */
         inline constexpr double kRadToDeg = 180.0 / kPi;      /* Multiplier used to convert an angle from radians to degrees. */
         inline constexpr double kDegToRad = kPi / 180.0;      /* Multiplier used to convert an angle from degrees to radians. */ 
+        inline constexpr double TOLERENCE = 1e-6;
     }
 }
 

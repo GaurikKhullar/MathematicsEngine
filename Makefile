@@ -32,3 +32,22 @@ clean:
 	rm -rf $(BUILD)
 
 -include $(LIB_OBJS:.o=.d) $(TEST_OBJS:.o=.d)
+
+# --- limits whiteboard ---
+LIMITS_SRCS := whiteboard/limits/limits.cpp $(shell find src -name '*.cpp')
+LIMITS_HDRS := $(shell find include -name '*.h' -o -name '*.hpp')
+LIMITS_BIN  := build/limits
+
+.PHONY: limits run-limits clean-limits
+
+limits: $(LIMITS_BIN)
+
+$(LIMITS_BIN): $(LIMITS_SRCS) $(LIMITS_HDRS)
+	@mkdir -p build
+	c++ -std=c++20 -Wall -Wextra -pedantic -g -Iinclude $(LIMITS_SRCS) -o $@
+
+run-limits: $(LIMITS_BIN)
+	./$(LIMITS_BIN)
+
+clean-limits:
+	rm -f $(LIMITS_BIN)

@@ -41,7 +41,7 @@ namespace mathengine
      * @param power the exponent, which may be negative.
      * @return @p base raised to @p power.
      */
-    constexpr double power_of(double base, int power)
+    constexpr double power_of(double base, double power)
     {
         long long n = static_cast<long long>(absolute(power));
         double result = 1.0;
