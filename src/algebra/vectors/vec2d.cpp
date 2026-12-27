@@ -1,6 +1,7 @@
 #include <mathengine/mathengine_constants.hpp>
 #include <mathengine/mathengine_conversions.hpp>
-#include <cmath>
+#include <mathengine/mathengine_functions.hpp>
+#include <mathengine/trigonometry/trig.hpp>
 #include <cassert>
 #include <mathengine/algebra/vectors/vec2d.hpp>
 
@@ -10,7 +11,7 @@ namespace mathengine
     {
         double get_direction_radians(vec2d v)
         {
-            double angle = std::atan2(v.y, v.x);
+            double angle = mathengine::trigonometry::arctangent2(v.y, v.x);
             if (angle < 0.0)
             {
                 angle += constants::kTwoPi;
@@ -36,7 +37,7 @@ namespace mathengine
 
         double get_magnitude(vec2d v)
         {
-            return std::hypot(v.x, v.y);
+            return mathengine::trigonometry::hypotenuse(v.x, v.y);
         }
 
         double get_magnitude_squared(vec2d v)

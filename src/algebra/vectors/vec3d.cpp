@@ -1,6 +1,7 @@
 #include <mathengine/mathengine_constants.hpp>
 #include <mathengine/mathengine_conversions.hpp>
-#include <cmath>
+#include <mathengine/mathengine_functions.hpp>
+#include <mathengine/trigonometry/trig.hpp>
 #include <cassert>
 #include <mathengine/algebra/vectors/vec3d.hpp>
 
@@ -14,7 +15,7 @@ namespace mathengine
             if (v.x == 0.0 && v.y == 0.0)
                 return 0.0; // if the vector is 0 or x and y are 0 (vertical)
 
-            double angle = std::atan2(v.y, v.x);
+            double angle = mathengine::trigonometry::arctangent2(v.y, v.x);
             if (angle < 0.0)
             {
                 angle += constants::kTwoPi;
@@ -42,7 +43,7 @@ namespace mathengine
             if (v.x == 0.0 && v.y == 0.0 && v.z == 0.0)
                 return 0.0;
 
-            return std::atan2(std::hypot(v.x, v.y), v.z);
+            return mathengine::trigonometry::arctangent2(mathengine::trigonometry::hypotenuse(v.x, v.y), v.z);
         }
 
         double get_polar_degrees(vec3d v)
@@ -52,7 +53,7 @@ namespace mathengine
 
         double get_magnitude(vec3d v)
         {
-            return std::hypot(v.x, v.y, v.z);
+            return mathengine::trigonometry::hypotenuse(v.x, v.y, v.z);
         }
 
         double get_magnitude_squared(vec3d v)
