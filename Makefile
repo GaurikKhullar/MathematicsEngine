@@ -51,3 +51,16 @@ run-limits: $(LIMITS_BIN)
 
 clean-limits:
 	rm -f $(LIMITS_BIN)
+
+DERIV_SRCS := include/mathengine/calculus/derivatives.cpp $(shell find src -name '*.cpp')
+DERIV_HDRS := $(shell find include -name '*.hpp')
+DERIV_BIN  := build/derivatives
+
+.PHONY: run-derivatives
+
+$(DERIV_BIN): $(DERIV_SRCS) $(DERIV_HDRS)
+	@mkdir -p build
+	c++ -std=c++20 -Wall -Wextra -pedantic -g -Iinclude $(DERIV_SRCS) -o $@
+
+run-derivatives: $(DERIV_BIN)
+	./$(DERIV_BIN)
